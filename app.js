@@ -85,12 +85,44 @@ function buildHero() {
     '<a href="#contact"  class="btn btn-lavender">Get in Touch</a>';
 
   if (profile.cv) {
+    const cvFileName = profile.cv.split("/").pop().split("?")[0] || "Areej-Maryam-CV.pdf";
     buttonsHTML +=
       '<a href="' + profile.cv + '" target="_blank" rel="noopener" class="btn btn-gradient">View CV</a>' +
-      '<a href="' + profile.cv + '" download class="btn btn-outline">Download CV</a>';
+      '<a href="' + profile.cv + '" download="' + cvFileName + '" id="download-cv" class="btn btn-outline">Download CV</a>';
   }
 
   btns.innerHTML = buttonsHTML;
+
+  const downloadButton = document.getElementById("download-cv");
+  if (downloadButton) {
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      downloadButton.addEventListener("click", async function (event) {
+        if (!navigator.share || !navigator.canShare) return;
+
+        event.preventDefault();
+
+        try {
+          const response = await fetch(profile.cv);
+          if (!response.ok) throw new Error("CV file could not be loaded.");
+
+          const blob = await response.blob();
+          const fileName = profile.cv.split("/").pop().split("?")[0] || "Areej-Maryam-CV.pdf";
+          const file = new File([blob], fileName, { type: "application/pdf" });
+
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: "Areej Maryam — CV"
+            });
+          }
+        } catch (error) {
+          // The native download link remains available if sharing fails.
+        }
+      });
+    }
+  }
 }
 
 
