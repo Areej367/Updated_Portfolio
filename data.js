@@ -29,7 +29,7 @@ const profile = {
   email:     "",           // ← put your email here (leave "" to hide the button)
   github:    "",           // ← paste your GitHub URL here
   cv:        "Areej_Maryam_Resume_for_Portfolio.pdf",
-  photo:     "photo.png",  // ← your picture file (same folder as index.html)
+  photo:     "profile.jpeg",  // ← your picture file (same folder as index.html)
   available: true,         // set false to hide the "Open to work" badge
   stats: [
     { num: "30+", label: "Certificates"      },
@@ -48,7 +48,8 @@ const siteText = {
   projectsSubtitle:"Real projects I designed and coded from scratch — each one solving a real problem.",
   certsSubtitle:   "Certifications across web development, AI, data science, career skills, and professional events.",
   contactMessage:  "I'm actively looking for internship opportunities, collaborative projects, and chances to grow as a developer. Let's talk!",
-  footerRight:     "Built by Areej Maryam from Hyderabad, Pakistan"
+  footerRight:     "Built by Areej Maryam from Hyderabad, Pakistan",
+  experienceSubtitle:"Internship experience, practical contributions, and the real-world projects I built."
 };
 
 
@@ -200,9 +201,12 @@ const certificates = [
   // Hackathons 
   { name: 'AI Hackathon', issuer: 'SMIT', category: 'Hackathon', src: "certs/ai-hackathon.jpg"},
   { name: 'AI powered solution', issuer: 'NYLP', category: 'Hackathon', src: "certs/NYLP-Hackathon.jpeg"},
+  { name: 'GenAI Open Agent Hackathon', issuer: 'GenAI Works', category: 'Hackathon', src: "certs/Open agent Hackathon.jpeg"},
+  { name: 'NASA Space app challenge', issuer: 'NASA Space App Challenge', category: 'Hackathon', src: "certs/NASA Space app.jpeg"},
+  { name: 'Canvathon', issuer: 'Canva Community Peshawar', category: 'Hackathon', src: "certs/Canvathon.png"},
 
-  // ── Skills ─────────────────────────────────────────────
-  { name: 'Critical Thinking', issuer: 'HP', category: 'Skills', src: "certs/critical-thinking.jpg" },
+  // ── Workshops ─────────────────────────────────────────────
+  { name: 'AWS', issuer: 'AWS SBG', category: 'Workshops', src: "certs/AWS UOS workshop.jpeg" },
 
   // ── Career ─────────────────────────────────────────────
   { name: 'How to Win Your Dream Job', issuer: 'BELI', category: 'Career', src: "certs/how-to-win-your-dream-job.png" },
@@ -219,3 +223,31 @@ const certificates = [
   { name: 'Achievement Certificate', issuer: 'Organization', category: 'General', src: "certs/achievement-certificate-3.jpg" },
   { name: 'LetTech Ramzan Series', issuer: 'LetTech', category: 'General', src: "certs/lettech-ramzan-series.jpg" },
 ];
+
+
+/* ─────────────────────────────────────────────────────────
+   EXPERIENCE
+   ───────────────────────────────────────────────────────── */
+const experience = {
+  role: "IT Internship — Development Cohort IV",
+  organization: "Technify",
+  duration: "Internship",
+  summary: "Completed an IT internship with hands-on experience in web development, database integration, and the design and development of practical digital systems.",
+  achievements: [
+    "Designed and developed a Smart Attendance System for tracking and managing attendance records.",
+    "Built responsive interfaces using HTML, CSS, Bootstrap, and JavaScript.",
+    "Developed server-side functionality with PHP and structured attendance data in MySQL.",
+    "Created features for student registration, session management, attendance marking, and record viewing.",
+    "Applied practical problem-solving skills to turn a real attendance problem into a complete software solution."
+  ],
+  projectName: "Smart Attendance System",
+  projectDescription: "A web-based attendance management solution that records, organizes, and manages student attendance efficiently. The system was designed to replace manual attendance tracking with a clean and structured digital workflow.",
+  projectTags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Bootstrap"],
+  highlights: [
+    "Student and class data management",
+    "Daily attendance marking and status tracking",
+    "MySQL-based attendance and student records",
+    "Responsive dashboard and organized record views",
+    "PHP CRUD operations and database integration"
+  ]
+};

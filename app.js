@@ -86,7 +86,8 @@ function buildHero() {
 
   if (profile.cv) {
     buttonsHTML +=
-      '<a href="' + profile.cv + '" target="_blank" rel="noopener" class="btn btn-gradient">View CV</a>';
+      '<a href="' + profile.cv + '" target="_blank" rel="noopener" class="btn btn-gradient">View CV</a>' +
+      '<a href="' + profile.cv + '" download class="btn btn-outline">Download CV</a>';
   }
 
   btns.innerHTML = buttonsHTML;
@@ -322,12 +323,61 @@ function revealOnScroll() {
 }
 
 
+/* ----- EXPERIENCE --------------------------------------- */
+function buildExperience() {
+  const grid = document.getElementById("experience-grid");
+  if (!grid || !experience) return;
+
+  const tagsHTML = experience.projectTags.map(function (tag) {
+    return '<span class="tag">' + tag + '</span>';
+  }).join("");
+
+  const achievementsHTML = experience.achievements.map(function (item) {
+    return "<li>" + item + "</li>";
+  }).join("");
+
+  const highlightsHTML = experience.highlights.map(function (item) {
+    return '<li><span class="experience-check">✓</span>' + item + "</li>";
+  }).join("");
+
+  grid.innerHTML =
+    '<article class="experience-card experience-internship fade-in">' +
+      '<div class="experience-card-glow"></div>' +
+      '<div class="experience-topline">' +
+        '<div class="experience-icon">💼</div>' +
+        '<span class="experience-duration">' + experience.duration + '</span>' +
+      '</div>' +
+      '<span class="experience-project-label">IT Internship</span>' +
+      '<h3 class="experience-role">' + experience.role + '</h3>' +
+      '<div class="experience-org">' + experience.organization + '</div>' +
+      '<p class="experience-summary">' + experience.summary + '</p>' +
+      '<ul class="experience-list">' + achievementsHTML + '</ul>' +
+    '</article>' +
+    '<article class="experience-card experience-project-card fade-in">' +
+      '<div class="experience-card-glow"></div>' +
+      '<div class="experience-topline">' +
+        '<div class="experience-icon">✅</div>' +
+        '<span class="experience-duration">Internship Project</span>' +
+      '</div>' +
+      '<span class="experience-project-label">Project Built</span>' +
+      '<h3 class="experience-role">' + experience.projectName + '</h3>' +
+      '<p class="experience-summary">' + experience.projectDescription + '</p>' +
+      '<div class="project-tags">' + tagsHTML + '</div>' +
+      '<ul class="experience-highlights">' + highlightsHTML + '</ul>' +
+    '</article>';
+
+  const subtitle = document.getElementById("experience-subtitle");
+  if (subtitle) subtitle.textContent = siteText.experienceSubtitle;
+}
+
+
 /* ----- INIT (runs when page loads) ----------------------- */
 document.addEventListener("DOMContentLoaded", function () {
   initTheme();
   initMobileMenu();
   buildHero();
   buildSkills();
+  buildExperience();
   buildProjects();
   buildFilterBar();
   buildCertificates("All");
